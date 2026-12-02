@@ -33,6 +33,10 @@ Aynı en-boy oranını kullanmak önerilir. Oran değişirse index.html içindek
 
 Görünüm `assets/css/style.css`, animasyon davranışı `assets/js/main.js` dosyasındadır; dış kütüphane yoktur. Hero altındaki kayan şeridin metinleri `index.html` ve `de/index.html` içindeki `.marquee-track` satırındadır. Üst menüdeki DE / EN bağlantısı iki dil sayfası arasında geçiş yapar. Ziyaretçinin cihazında "hareketi azalt" ayarı açıksa animasyonlar kapanır.
 
+## Sık sorulan sorular (FAQ)
+
+`faq.html` (İngilizce) ve `de/faq.html` (Almanca) ayrı sayfalardır; üst menüdeki "FAQ" butonu bunlara gider. Bir soruyu düzenlemek için ilgili dosyada `<details class="faq-item">` bloğunun `<summary>` (soru) ve `<div class="faq-answer">` (cevap) kısmını değiştirin. Aynı değişikliği diğer dildeki sayfaya ve sayfanın başındaki `application/ld+json` (Google için soru-cevap verisi) bloğuna da yapın. Bir soruya doğrudan bağlantı vermek için adresin sonuna sorunun `id` değerini ekleyin, örnek: `https://www.floamen.com/faq.html#how-long-does-the-scent-last` (soru açık gelir).
+
 ## Yayın öncesi tamamlanacak alanlar
 
 Footer'daki Impressum ve Privacy Policy açılabilir yer tutucu alanlardır, tamamlanmış hukuki metin değildir. `[LEGAL_NAME]`, `[LEGAL_ADDRESS]`, `[LEGAL_EMAIL]` alanlarını ve gerekli gerçek metinleri yayından önce tamamlayın. Etsy ve video bağlantılarını hazır olduklarında ekleyin. Tarayıcıda mobil/masaüstü görünümünü ve gerçek video oynatımını kontrol edin.

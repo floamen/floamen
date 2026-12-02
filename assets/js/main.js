@@ -108,6 +108,49 @@
     track.classList.add('is-ready');
   }
 
+  /* ---------- FAQ page: open a question linked by #hash, highlight the current topic ---------- */
+  const faqNav = document.querySelector('.faq-nav');
+  if (faqNav) {
+    const openFromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id && document.getElementById(id);
+      if (target && target.matches('details.faq-item')) {
+        target.open = true;
+        requestAnimationFrame(() => target.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' }));
+      }
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+
+    const chips = Array.from(faqNav.querySelectorAll('a[href^="#"]'));
+    const groups = chips.map(chip => document.querySelector(chip.getAttribute('href'))).filter(Boolean);
+    let current = '';
+    const setActive = id => {
+      if (id === current) return;
+      current = id;
+      chips.forEach(chip => {
+        const on = chip.getAttribute('href') === `#${id}`;
+        chip.classList.toggle('is-active', on);
+        if (on && getComputedStyle(faqNav).overflowX === 'auto') {
+          faqNav.scrollTo({ left: Math.max(0, chip.offsetLeft - 24), behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      });
+    };
+    // Active topic = the last group whose top has passed 40% of the viewport (the first one before that).
+    const spy = () => {
+      const line = window.innerHeight * 0.4;
+      let active = groups[0];
+      groups.forEach(group => { if (group.getBoundingClientRect().top <= line) active = group; });
+      if (active) setActive(active.id);
+    };
+    let spyTick = false;
+    window.addEventListener('scroll', () => {
+      if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spyTick = false; spy(); }); }
+    }, { passive: true });
+    window.addEventListener('resize', spy, { passive: true });
+    spy();
+  }
+
   /* ---------- Subtle 3D tilt on product photos (mouse only) ---------- */
   if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll('.split .photo').forEach(photo => {
